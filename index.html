@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AetherLabs — Architecting the Next Era of Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#6d3bd7",
+            "outline": "#849495",
+            "background": "#11131a",
+            "surface-container-high": "#282a31",
+            "secondary-container": "#3131c0",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#2e3037",
+            "surface-dim": "#11131a",
+            "tertiary-fixed": "#e9ddff",
+            "surface-variant": "#33353c",
+            "on-secondary-fixed": "#07006c",
+            "on-primary": "#00363a",
+            "surface": "#11131a",
+            "on-secondary-container": "#b0b2ff",
+            "secondary-fixed-dim": "#c0c1ff",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary": "#3c0091",
+            "outline-variant": "#3b494b",
+            "tertiary-container": "#e1d2ff",
+            "on-tertiary-fixed-variant": "#5516be",
+            "on-primary-fixed": "#002022",
+            "on-surface": "#e1e2eb",
+            "inverse-surface": "#e1e2eb",
+            "on-surface-variant": "#b9cacb",
+            "surface-bright": "#373940",
+            "on-primary-fixed-variant": "#004f54",
+            "inverse-primary": "#006970",
+            "on-tertiary-fixed": "#23005c",
+            "primary-container": "#00f0ff",
+            "secondary": "#c0c1ff",
+            "on-secondary": "#1000a9",
+            "primary-fixed": "#7df4ff",
+            "on-background": "#e1e2eb",
+            "tertiary": "#faf3ff",
+            "on-primary-container": "#006970",
+            "surface-tint": "#00dbe9",
+            "surface-container-low": "#191b22",
+            "surface-container": "#1d1f26",
+            "on-error": "#690005",
+            "primary-fixed-dim": "#00dbe9",
+            "primary": "#dbfcff",
+            "surface-container-highest": "#33353c",
+            "surface-container-lowest": "#0c0e14",
+            "on-error-container": "#ffdad6",
+            "error-container": "#93000a",
+            "secondary-fixed": "#e1e0ff",
+            "on-secondary-fixed-variant": "#2f2ebe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "3rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "display-xl-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "title-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-xl": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes float-orb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(24px, -18px) scale(1.04); }
+      66% { transform: translate(-18px, 14px) scale(0.97); }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-node {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .animate-orb-slow {
+      animation: float-orb 14s ease-in-out infinite;
+    }
+    .animate-orb-reverse {
+      animation: float-orb 18s ease-in-out infinite reverse;
+    }
+    .animate-fade-up {
+      animation: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-pulse-node {
+      animation: pulse-node 3.2s ease-in-out infinite;
+    }
+    .glass-card {
+      background: rgba(25, 27, 34, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(59, 73, 75, 0.45);
+      transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+    }
+    .glow-btn-primary {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+      transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glow-btn-primary:hover {
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orb-slow,
+      .animate-orb-reverse,
+      .animate-fade-up,
+      .animate-pulse-node {
+        animation: none !important;
+      }
+      .glass-card,
+      .glow-btn-primary {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<!-- 1. Sticky Glassmorphic Navigation Bar -->
+<header class="sticky top-0 w-full z-50 bg-surface/75 dark:bg-surface/75 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline-variant/30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<a class="flex items-center gap-2.5 group" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container/15 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">deployed_code</span>
+</span>
+<span class="text-title-lg font-title-lg font-bold text-on-surface dark:text-on-surface tracking-tight">AetherLabs</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#services">Services</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#products">Products</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#portfolio">Portfolio</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#team">Team</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold glow-btn-primary active:scale-[0.98]" href="#contact">Get Started</a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Creative Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-24 lg:pt-28 lg:pb-32">
+<!-- Ambient Animated Gradient Orbs -->
+<div class="pointer-events-none absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-secondary-container/20 blur-[120px] animate-orb-slow"></div>
+<div class="pointer-events-none absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-primary-container/15 blur-[120px] animate-orb-reverse"></div>
+<div class="pointer-events-none absolute bottom-0 left-1/3 w-[360px] h-[360px] rounded-full bg-on-tertiary-container/15 blur-[110px] animate-orb-slow"></div>
+<div class="relative max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Copy -->
+<div class="lg:col-span-7 animate-fade-up">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary-container/20 border border-secondary/30 text-secondary font-label-sm text-label-sm mb-6">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse-node"></span>
+            Next-Generation Autonomous Systems
+          </div>
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight mb-6">
+            Architecting the Next Era of <span class="bg-gradient-to-r from-primary-container via-secondary to-tertiary-fixed-dim bg-clip-text text-transparent">Intelligence</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
+            AetherLabs engineers quantum-resilient cloud infrastructure, autonomous AI agents, and ultra-low-latency edge neural networks for enterprises operating at global scale.
+          </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gradient-to-r from-primary-container to-primary-fixed-dim text-on-primary font-label-lg text-label-lg font-semibold glow-btn-primary" href="#services">
+              Explore Solutions
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg glass-card text-on-surface font-label-lg text-label-lg hover:text-primary-container" href="#products">
+<span class="material-symbols-outlined text-[18px] text-primary-container">play_circle</span>
+              Watch Keynote
+            </a>
+</div>
+</div>
+<!-- Right Holographic Node Visualization Card -->
+<div class="lg:col-span-5 animate-fade-up">
+<div class="glass-card rounded-xl p-6 relative overflow-hidden">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-4 mb-5">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse-node"></span>
+<span class="font-label-lg text-label-lg text-on-surface">AetherCore Telemetry</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-sm text-label-sm">LIVE</span>
+</div>
+<!-- Simulated Node Topology Grid -->
+<div class="relative rounded-lg bg-surface-container-lowest/90 border border-outline-variant/30 p-5 mb-5">
+<div class="grid grid-cols-3 gap-4 items-center text-center">
+<div class="p-3 rounded-lg bg-surface-container border border-outline-variant/40">
+<span class="material-symbols-outlined text-primary-container text-[24px] mb-1">hub</span>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Edge Node 01</div>
+<div class="font-title-lg text-title-lg text-on-surface">4.2ms</div>
+</div>
+<div class="p-3 rounded-lg bg-secondary-container/20 border border-secondary/40">
+<span class="material-symbols-outlined text-secondary text-[28px] mb-1">memory</span>
+<div class="font-label-sm text-label-sm text-secondary">Quantum Core</div>
+<div class="font-title-lg text-title-lg text-on-surface">99.99%</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container border border-outline-variant/40">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[24px] mb-1">neurology</span>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Neural Mesh</div>
+<div class="font-title-lg text-title-lg text-on-surface">1.8T/s</div>
+</div>
+</div>
+<!-- Throughput Bars -->
+<div class="mt-5 space-y-3">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Inference Pipeline</span>
+<span class="text-primary-container">94.2%</span>
+</div>
+<div class="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-[94%] rounded-full bg-gradient-to-r from-primary-container to-secondary"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Zero-Trust Encryption</span>
+<span class="text-secondary">100%</span>
+</div>
+<div class="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-full rounded-full bg-gradient-to-r from-secondary to-tertiary-fixed-dim"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Cluster: US-EAST-QUANTUM</span>
+<span class="text-primary-container font-label-sm text-label-sm">Optimal State</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Company Achievements Bar -->
+<section class="border-y border-outline-variant/30 bg-surface-container-low/60 backdrop-blur-sm">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="text-center lg:text-left">
+<div class="font-headline-lg text-headline-lg bg-gradient-to-r from-primary-container to-primary bg-clip-text text-transparent">99.99%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Uptime SLA Guaranteed</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="font-headline-lg text-headline-lg bg-gradient-to-r from-secondary to-primary-container bg-clip-text text-transparent">140+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Enterprise Deployments</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="font-headline-lg text-headline-lg bg-gradient-to-r from-primary-container to-tertiary-fixed-dim bg-clip-text text-transparent">12ms</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Global Edge Latency</div>
+</div>
+<div class="text-center lg:text-left">
+<div class="font-headline-lg text-headline-lg bg-gradient-to-r from-tertiary-fixed-dim to-secondary bg-clip-text text-transparent">48</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Core Technology Patents</div>
+</div>
+</div>
+</section>
+<!-- 4. Innovative Technology Services (3x2 Grid) -->
+<section class="py-24 max-w-7xl mx-auto px-4 md:px-8" id="services">
+<div class="max-w-2xl mb-14">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Capabilities</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">Innovative Technology Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Precision-engineered platforms and advisory services designed for mission-critical enterprise workloads.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Service 1 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container mb-5">
+<span class="material-symbols-outlined">cloud_sync</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Quantum Cloud Infrastructure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hybrid quantum-classical compute orchestration with automated workload routing and fault-tolerant state management.</p>
+</div>
+<!-- Service 2 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/25 border border-secondary/30 flex items-center justify-center text-secondary mb-5">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Autonomous AI Agents</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multi-agent reasoning systems capable of executing complex, verifiable workflows across enterprise APIs.</p>
+</div>
+<!-- Service 3 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container mb-5">
+<span class="material-symbols-outlined">neurology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Edge Neural Networks</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sub-millisecond inference models compiled directly for distributed edge silicon with minimal power draw.</p>
+</div>
+<!-- Service 4 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/25 border border-secondary/30 flex items-center justify-center text-secondary mb-5">
+<span class="material-symbols-outlined">shield_lock</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Zero-Trust Security</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Post-quantum cryptographic mesh protecting every packet, identity, and model weight across your topology.</p>
+</div>
+<!-- Service 5 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container mb-5">
+<span class="material-symbols-outlined">view_in_ar</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Spatial Computing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time digital twin rendering and volumetric telemetry for industrial simulation and remote operations.</p>
+</div>
+<!-- Service 6 -->
+<div class="glass-card rounded-xl p-6">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/25 border border-secondary/30 flex items-center justify-center text-secondary mb-5">
+<span class="material-symbols-outlined">database</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Synthetic Data Engines</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Privacy-preserving generative pipelines producing high-fidelity training corpora for regulated industries.</p>
+</div>
+</div>
+</section>
+<!-- 5. Product Showcases (2-Column Alternating) -->
+<section class="py-24 bg-surface-container-low/40 border-y border-outline-variant/20" id="products">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24">
+<!-- Product 1: AetherCore OS -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6">
+<span class="inline-block px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-sm text-label-sm mb-4">Flagship Platform</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">AetherCore OS</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              A deterministic operating system built for distributed AI clusters. AetherCore OS unifies GPU scheduling, memory virtualization, and cryptographic attestation into a single control plane.
+            </p>
+<ul class="space-y-3 mb-8 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+                Zero-overhead kernel bypass for RDMA fabrics
+              </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+                Automated multi-region failover in under 15ms
+              </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+                Native Kubernetes &amp; WebAssembly runtime support
+              </li>
+</ul>
+<a class="inline-flex items-center gap-2 text-primary-container font-label-lg text-label-lg hover:underline" href="#contact">
+              Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="lg:col-span-6">
+<div class="glass-card rounded-xl p-3">
+<img class="w-full h-80 object-cover rounded-lg" data-alt="A sleek futuristic dark-mode software interface visualization for AetherCore OS floating in an obsidian digital space, featuring glowing electric cyan and indigo neural network nodes, clean geometric data streams, and glassmorphic telemetry panels. High-contrast minimalist tech aesthetic with subtle volumetric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9pGqaTXSGZpaluzEhJRmp2uoyhlX2h4mKnUDYExXVuGtGliyx-6PJLQq8SIocaedUHIQQs3cty9RUM0J_qehF8d5MwdlhGlnzC6yOvd8rjbyFzB7Y_lN9nyPekZNVoBs84EtP0vilTBfIHZiNULcNRsB0J89NThaRctou5Ixjn_kQgV2_QVAnTNXblyOX9FbQNqvTXMjgd5EN4EL1dbUXQ6xMXgwxNy_Q6VOH8PM0"/>
+</div>
+</div>
+</div>
+<!-- Product 2: Nexus Edge Node -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 order-2 lg:order-1">
+<div class="glass-card rounded-xl p-3">
+<img class="w-full h-80 object-cover rounded-lg" data-alt="A precision-engineered matte black anodized aluminum edge computing hardware unit, Nexus Edge Node, resting on a dark slate surface with subtle glowing electric cyan and violet status light strips. Minimalist industrial design, dramatic studio rim lighting, futuristic technology aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvA65rfA-bnso6dfrtOMA4Uovx5YkmuKd6kzAmr0F1EdOtbBGDSYFfbT33PQc7xW6Hw9nDEUqsex2W85CntrpfVhvXANULLa4f8s524QxuAxpSGlH-UfN_iCMC3Nm0cERmHMwrPnuqlC-czej7owlWumwJAR1tcuKQ4aSagCQ1zsrCzMWmixMunYWu-T3BYkrjIJ6RgKkoUGgh8k-VdhZbVZG8VtkK2pIZlcVw49gv"/>
+</div>
+</div>
+<div class="lg:col-span-6 order-1 lg:order-2">
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-container/25 border border-secondary/30 text-secondary font-label-sm text-label-sm mb-4">Edge Hardware</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Nexus Edge Node</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Purpose-built inference appliance engineered for autonomous factories, aerospace telemetry, and sovereign data centers requiring air-gapped intelligence.
+            </p>
+<ul class="space-y-3 mb-8 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                512 TOPS INT8 neural processing in a 1U chassis
+              </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                Hardware-rooted TPM 2.0 &amp; post-quantum enclave
+              </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                Dual 100GbE optical interconnects
+              </li>
+</ul>
+<a class="inline-flex items-center gap-2 text-secondary font-label-lg text-label-lg hover:underline" href="#contact">
+              Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Project Portfolio (3-Column Case Study Grid) -->
+<section class="py-24 max-w-7xl mx-auto px-4 md:px-8" id="portfolio">
+<div class="max-w-2xl mb-14">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Case Studies</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">Project Portfolio</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Measurable impact delivered across the world's most demanding technical environments.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Case 1 -->
+<article class="glass-card rounded-xl overflow-hidden flex flex-col">
+<img class="w-full h-52 object-cover" data-alt="Futuristic orbital satellite constellation telemetry visualization over a dark obsidian Earth curvature, illuminated by glowing electric cyan trajectory lines and indigo atmospheric haze. Minimalist sci-fi aerospace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqI3bnhgDttIpHc9ZSSrbMLGsaHbERx5-8lbHrRZVDcC4mQmwDQQ1vIfvE5ogUQxLf1xxKP5aPAGnzgh6EfO5fyMOTWgTpxpDOYO3BruLvrcENy6ptrfjE0r6ofu46LZo_RURDkgZ12s8GBhSnT_6SE0oA2xkDR-_FTKtjCvW72LEKlV7GzQHZGXpLOx1jHZIvwotEmMqcm3TSniITqlKexjyEHtUJHIHHJ2hDRA8v"/>
+<div class="p-6 flex-1 flex flex-col">
+<span class="self-start px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary-container font-label-sm text-label-sm mb-3">Aerospace</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Orbital Mesh Routing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">Autonomous laser-link routing for 240+ low-Earth orbit satellites.</p>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Latency Reduction</span>
+<span class="font-title-lg text-title-lg text-primary-container">-64%</span>
+</div>
+</div>
+</article>
+<!-- Case 2 -->
+<article class="glass-card rounded-xl overflow-hidden flex flex-col">
+<img class="w-full h-52 object-cover" data-alt="Abstract high-frequency financial data stream visualization in a deep obsidian void, featuring luminous indigo and electric cyan geometric light trails and glassmorphic market depth bars. Clean minimalist fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMkj9SIs5oaSS0tsHsrZZ0wClwhjHuV7I0oxg81OlEsUOdJ0EA98yv_kksjnbarLwuiCxVsAere-puXSH3C0zVQN0X2hbQI3u-xlwZr04oZMw7PRSh46iiIZspPHzRuQcPo44oYBVuXeTMyKVVde412PXPj0FiF4SRFib4ujGZC-3__RkW1gndzkKkqJ3SSAaEc2hlkF23vbmBIiErmiHZzQrVZNn0QYgmUNaIxhnz"/>
+<div class="p-6 flex-1 flex flex-col">
+<span class="self-start px-2.5 py-1 rounded-full bg-secondary-container/25 border border-secondary/30 text-secondary font-label-sm text-label-sm mb-3">FinTech</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Zero-Latency Fraud Mesh</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">Real-time graph neural network scoring 1.2M transactions per second.</p>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Detection Accuracy</span>
+<span class="font-title-lg text-title-lg text-secondary">99.94%</span>
+</div>
+</div>
+</article>
+<!-- Case 3 -->
+<article class="glass-card rounded-xl overflow-hidden flex flex-col">
+<img class="w-full h-52 object-cover" data-alt="Glowing 3D molecular protein folding simulation suspended in a dark midnight slate space, rendered with translucent violet and electric cyan glassmorphic bonds. Precision biotech computational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7-HZK7J6QaLQtyC_3g12JfCvvJ2J1NlWwkFEoXrN6RA_tjM4oaP-wgOrq71IlajpwwM4i3F2R1kffSwMQHvtlMZRYL7A8Ow0PTZu3yP_Y5PVmd9BYqMrSheNcCDGA52NGKmKEPkjVxLxihKsXseuPkEJHhwuLGR2j55UhNvGNiciWjPBL8zSueS6J1irKxyyBTwT0MVMFrSHNsbhxyCRiIWQhmzlUMUnnQNo73vmv"/>
+<div class="p-6 flex-1 flex flex-col">
+<span class="self-start px-2.5 py-1 rounded-full bg-tertiary-container/20 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim font-label-sm text-label-sm mb-3">BioTech</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Genomic Folding Engine</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1">Distributed quantum-classical simulation accelerating protein discovery.</p>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Compute Speedup</span>
+<span class="font-title-lg text-title-lg text-tertiary-fixed-dim">18.5x</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 7. Team Profiles (4-Column Grid) -->
+<section class="py-24 bg-surface-container-low/40 border-y border-outline-variant/20" id="team">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="max-w-2xl mb-14">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Leadership</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">Engineering &amp; Research Team</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Led by pioneers in distributed systems, quantum cryptography, and neural architectures.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass-card rounded-xl p-5 text-center hover:-translate-y-1">
+<img class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border border-outline-variant/50" data-alt="Editorial studio portrait of a confident female technology CEO in her late 30s wearing minimalist dark attire, lit by soft cool cyan and slate rim lighting against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAatoS8qwBKpYJiQFcTB4MD2C7Qof59z6Liy2lDFrirk4qGYR1RrM-25U9rc3w8AlKeBixSCFi-UdM35dC3ODRoT9sidRCsKr9CFjkvE1PfmSdlmZlFI3nC2fPQNqJThd_6C-x8G8yE6obL0yB_vMiMPkP7Vv0223zk5MYOx2j50azHZ54HuB48GwFMSbqqLFX7fGQfKeYkd7Dl4u1ehOqy4hXfbiakspPfhpELzYXS"/>
+<h3 class="font-title-lg text-title-lg text-on-surface">Dr. Elena Vance</h3>
+<p class="font-body-sm text-body-sm text-primary-container mt-1">Chief Executive Officer</p>
+</div>
+<div class="glass-card rounded-xl p-5 text-center hover:-translate-y-1">
+<img class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border border-outline-variant/50" data-alt="Editorial studio portrait of a thoughtful male CTO in his 40s with glasses and dark minimalist jacket, illuminated by subtle indigo and cyan rim lighting against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPl1UQspIXLlLlGlLzb8bfuskbvgO1Eo1WeTUBjh0673V4fWB2pmuEAxtZWvor9IOO0Sa24otDBGncFRUKSH5YBK3fQkHr0qQdO9n9gRUKXCzGD0GmYssJHAKjQmJjYMBKKId3ExGx7DefrSPi3Drr-jF3FgDO5TR_XVdozQuwaI7qPBjpvPOWjdT7FaWjDNLD2yozgvhQM1qUZHzMar3mXw9pODNLSeKUm3yXKV7e"/>
+<h3 class="font-title-lg text-title-lg text-on-surface">Marcus Chen</h3>
+<p class="font-body-sm text-body-sm text-primary-container mt-1">Chief Technology Officer</p>
+</div>
+<div class="glass-card rounded-xl p-5 text-center hover:-translate-y-1">
+<img class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border border-outline-variant/50" data-alt="Editorial studio portrait of a female VP of AI Research in her 30s wearing a sleek dark blazer, lit by soft electric cyan and slate studio lighting against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnv5V-r2kxAlVKPx1A1ybAgd6JnccOcpuo7O8f_rpbSUw_ezYQrQOe_8re5M-a5CfXHucFBUswhV_zkyPrgK4HAB4x33BEHQv9huhdY3XUy9OOtrZtaL0_LD_baUWCZMJSXBDkIQmQl8rInUatMbE4NHS0Y9e0YRPJYZM0smMBsk7XOJDIt04gGdf3rZRCa8LmlEvM0RQ6qa9uE9f9ddYhirVqCzBebQW3xx4Qhsv9"/>
+<h3 class="font-title-lg text-title-lg text-on-surface">Aria Takahashi</h3>
+<p class="font-body-sm text-body-sm text-primary-container mt-1">VP of AI Research</p>
+</div>
+<div class="glass-card rounded-xl p-5 text-center hover:-translate-y-1">
+<img class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border border-outline-variant/50" data-alt="Editorial studio portrait of a male Principal Systems Architect in his late 30s wearing minimalist dark knitwear, subtle cool cyan rim lighting against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXjYWytvJy0KHMUlAhBz1tApVkaBdaJippLhSEwPFUSfW1tIF5sdaGopv05-Bg8dMBjHa-YlJ7Yta0nnkrI50Jc3Xmqm1_ddjT9jCLVzBoUOJhW1lHxPQEUuxOCInl3nUXdrJRPIxnqCTD78urxBU-jAF-4_GoLV4QRCGviAwCnASPpPT4PPK4v4O1QwDN3CR0dI78ih-Q2FaLGsDarhD9fkE8kaIYyvqtw1KhKPys"/>
+<h3 class="font-title-lg text-title-lg text-on-surface">Julian Mercer</h3>
+<p class="font-body-sm text-body-sm text-primary-container mt-1">Head of Quantum Systems</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Client Testimonials (3-Column Glassmorphic Quote Cards) -->
+<section class="py-24 max-w-7xl mx-auto px-4 md:px-8">
+<div class="max-w-2xl mb-14">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Endorsements</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Trusted by Technical Leaders</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface mb-6">"AetherCore OS cut our multi-region inference latency by more than half while giving our security team full cryptographic visibility."</p>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Sarah Jenkins</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">CTO, Hyperion Aerospace</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface mb-6">"Deploying Nexus Edge Nodes across our global trading desks was seamless. The deterministic performance is unmatched."</p>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">David K. Thorne</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">VP of Engineering, Veloce Capital</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface mb-6">"Their synthetic data engine allowed us to train diagnostic models without ever exposing sensitive patient records."</p>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Dr. Nadia Patel</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Chief Scientist, Helix Bio</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Contact Form Section (Split Layout) -->
+<section class="py-24 bg-surface-container-low/40 border-t border-outline-variant/20" id="contact">
+<div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Info -->
+<div class="lg:col-span-5 space-y-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Get in Touch</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">Start Your Deployment</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Connect with our solutions architects to schedule a technical briefing or custom benchmark.</p>
+</div>
+<div class="space-y-5">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">location_on</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">San Francisco HQ</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">540 Howard Street, Suite 400, San Francisco, CA</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">public</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Zurich Research Lab</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Bahnhofstrasse 42, 8001 Zürich, Switzerland</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">mail</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Enterprise Inquiries</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">architecture@aetherlabs.io</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Form -->
+<div class="lg:col-span-7">
+<form class="glass-card rounded-xl p-8 space-y-6" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="full-name">Full Name</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-outline px-4 py-3 font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" id="full-name" placeholder="Alex Rivera" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="work-email">Work Email</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-outline px-4 py-3 font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" id="work-email" placeholder="alex@enterprise.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="inquiry-type">Inquiry Type</label>
+<select class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface px-4 py-3 font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" id="inquiry-type">
+<option>Enterprise Platform Deployment</option>
+<option>Quantum Cloud Architecture</option>
+<option>Nexus Edge Node Hardware</option>
+<option>Strategic Partnership</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="message">Message</label>
+<textarea class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-outline px-4 py-3 font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" id="message" placeholder="Tell us about your workload requirements and timeline..." required="" rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-sm text-body-sm text-primary-container hidden" id="form-status">Message received. Our team will respond within 24 hours.</span>
+<button class="ml-auto px-7 py-3.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold glow-btn-primary active:scale-[0.98]" type="submit">Send Message</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- 10. Structured Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/30 dark:border-outline-variant/30">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="text-title-lg font-title-lg font-bold text-on-surface dark:text-on-surface">AetherLabs</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant dark:text-on-surface-variant">© 2025 AetherLabs. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Terms of Service</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Documentation</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Careers</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body></html>
